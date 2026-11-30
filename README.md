@@ -1,77 +1,44 @@
-# Astrocast - Parallel Connection
+# Astrocast
 
-## Overview
+Astrocast extends [OpenSpace](https://www.openspaceproject.com) with a web frontend for discovering, creating, and joining shared sessions. A backend server (the "Wormhole") relays data between the OpenSpace instances of a session and exposes the HTTP API the frontend talks to.
 
-The web app enhances the usability of Astrocast in OpenSpace by enabling users to view available sessions, create and share sessions with others, and join sessions directly from the website if OpenSpace is running.
+This repository is a monorepo containing the frontend, the backend, and the code they share:
 
-This repository contains the frontend only. For the backend, see the [Wormhole](https://github.com/OpenSpace/Wormhole) repository, which relays data between OpenSpace instances and exposes the HTTP API this app talks to.
-
-## Functionality
-
-### Session Information
-
-View detailed information about each session, including the number of participants, the creator of the room, the current host, and other relevant information.
-
-### Join Existing Rooms
-
-Easily connect to an existing room session via the website if you're connected to OpenSpace.
-
-### Share Room
-
-Share room links with others for automatic joining and seamless streaming.
-
-### Create New Rooms
-
-All sessions occupied? Log in with your Google, Facebook, Twitter, or GitHub account and create a new session.
+| Package | Description | Docs |
+| --------- | ------------- | ------ |
+| [`frontend/`](frontend/) | The Astrocast web app | [frontend/README.md](frontend/README.md) |
+| [`backend/`](backend/) | The Wormhole backend server | [backend/README.md](backend/README.md) |
+| [`commons/`](commons/) | Types and utilities shared between the frontend and backend | — |
 
 ## Getting Started
 
 ### Prerequisites
 
-  - [Node.js and npm](https://nodejs.org)
-  - A running instance of the [Wormhole](https://github.com/OpenSpace/Wormhole) backend server
+  - [Node.js and npm](https://nodejs.org) (v24 or newer)
 
 ### Installation
 
-1. Clone this repository
-1. Install dependencies:
+1. Clone the [Astrocast repository](https://github.com/OpenSpace/astrocast.openspaceproject.com)
+1. Install dependencies from the repository root:
    ```sh
    npm install
    ```
-1. Copy `.env-sample` to `.env` and fill in the values (see [Environment Variables](#environment-variables) below)
+   This also builds the `commons` package (via `postinstall`), which both the frontend and the backend depend on.
+1. Copy `.env-sample` to `.env` in `backend/` and `frontend/` and fill in the values (see [backend environment variables](backend/README.md#environment-variables) and [frontend environment variables](frontend/README.md#environment-variables))
 
 ### Running
 
 | Command | Description |
 | --------- | ------------- |
-| `npm run dev` | Start the app with hot reload (development) |
-| `npm run build` | Type-check and build the production bundle to `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Check linting (ESLint) and formatting (Prettier) |
-| `npm run format` | Auto-fix formatting (Prettier) |
-| `npm run format:check` | Check formatting (Prettier) |
+| `npm run dev` | Start the backend and the frontend with hot reload (development) |
+| `npm run build` | Build `commons`, the backend, and the frontend for production |
+| `npm run preview` | Run the compiled backend and preview the production frontend build |
+| `npm run lint` | Check formatting (Prettier) and linting (ESLint) in all packages |
+| `npm run lint-fix` | Auto-fix formatting and lint issues in all packages |
 
-### Environment Variables
+Individual packages can also be run directly, e.g. `npm run dev -w backend`.
 
-| Variable | Required | Default | Description |
-| ---------- | ---------- | --------- | ------------- |
-| `VITE_SERVER_API_PATH` | ✓ | | Base path of the Wormhole backend API, e.g. `/api/v1` |
-| `VITE_WORMHOLE_ADDRESS` | ✓ | | Address of the Wormhole TCP server used by OpenSpace to join a session |
-| `VITE_WORMHOLE_PORT` | ✓ | | Port of the Wormhole TCP server |
-| `VITE_AUTH_FIREBASE_API_KEY` | ✓ | | Firebase Web API key for the authentication project |
-| `VITE_AUTH_FIREBASE_AUTH_DOMAIN` | ✓ | | Firebase auth domain for the authentication project |
-| `VITE_AUTH_FIREBASE_PROJECT_ID` | ✓ | | Firebase project ID for the authentication project |
-| `VITE_AUTH_FIREBASE_STORAGE_BUCKET` | ✓ | | Firebase storage bucket for the authentication project |
-| `VITE_AUTH_FIREBASE_MESSAGING_SENDER_ID` | ✓ | | Firebase messaging sender ID for the authentication project |
-| `VITE_AUTH_FIREBASE_APP_ID` | ✓ | | Firebase app ID for the authentication project |
-| `VITE_DATABASE_FIREBASE_API_KEY` | ✓ | | Firebase Web API key for the realtime database project |
-| `VITE_DATABASE_FIREBASE_AUTH_DOMAIN` | ✓ | | Firebase auth domain for the realtime database project |
-| `VITE_DATABASE_FIREBASE_DATABASE_URL` | ✓ | | URL of the Firebase Realtime Database |
-| `VITE_DATABASE_FIREBASE_PROJECT_ID` | ✓ | | Firebase project ID for the realtime database project |
-| `VITE_DATABASE_FIREBASE_STORAGE_BUCKET` | ✓ | | Firebase storage bucket for the realtime database project |
-| `VITE_DATABASE_FIREBASE_MESSAGING_SENDER_ID` | ✓ | | Firebase messaging sender ID for the realtime database project |
-| `VITE_DATABASE_FIREBASE_APP_ID` | ✓ | | Firebase app ID for the realtime database project |
+## License
 
-The authentication and realtime database configs can belong to the same or different Firebase projects. For each project, the values can be found in the [Firebase console](https://console.firebase.google.com) under **Project Settings** > **General** > **Your apps**.
+MIT — see [LICENSE](LICENSE).
 
-For details on the Wormhole message protocol, see the [Wormhole](https://github.com/OpenSpace/Wormhole) repository.
