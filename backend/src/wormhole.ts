@@ -284,6 +284,12 @@ export class Wormhole {
       switch (messageType) {
         // Session name is parsed from the payload during authentication
         case MessageType.Authentication: {
+          if (peer.id !== -1) {
+            peer.socket.destroy(
+              new Error(`Peer #${peer.id}: Peer is already authenticated`)
+            );
+            return ProtocolError;
+          }
           const status = this.handleAuthentication(messagePayload, peer);
           if (status.authenticated) {
             return messageSize;

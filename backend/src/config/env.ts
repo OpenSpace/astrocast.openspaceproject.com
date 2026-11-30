@@ -9,7 +9,10 @@ const envSchema = z.object({
   WORMHOLE_PORT: z.coerce.number().default(25001),
   SERVER_API_PATH: z.string(),
   CORS_ORIGIN: z.string(),
-  DEBUG: z.coerce.boolean().default(false),
+  DEBUG: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   ADMIN_AUTH_SDK_FILEPATH: z.string(),
   ADMIN_DB_SDK_FILEPATH: z.string(),
   DATABASE_FIREBASE_DATABASE_URL: z.httpUrl(),

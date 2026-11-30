@@ -413,17 +413,23 @@ export class App {
     const { roomName } = req.body;
     const { profile } = req.body;
     const isPrivateRoom = req.body.isPrivate ?? false;
-    // A server without passwords are not allowed
-    if (!hostPassword || typeof hostPassword !== 'string') {
-      res.status(400).json({ error: 'Missing host password' });
+    if (
+      typeof hostPassword !== 'string' ||
+      hostPassword.length === 0 ||
+      hostPassword.length > 65535
+    ) {
+      res.status(400).json({ error: 'Host password must contain 1-65535 characters' });
       return;
     }
-    if (password !== null && typeof password !== 'string') {
-      res.status(400).json({ error: 'Invalid password' });
+
+    if (password !== null && (typeof password !== 'string' || password.length > 65535)) {
+      res
+        .status(400)
+        .json({ error: 'Password must be a string of at most 65535 characters' });
       return;
     }
-    if (!roomName || typeof roomName !== 'string') {
-      res.status(400).json({ error: 'Missing room name' });
+    if (typeof roomName !== 'string' || roomName.length === 0 || roomName.length > 255) {
+      res.status(400).json({ error: 'Room name must contain 1-255 characters' });
       return;
     }
     if (!profile || typeof profile !== 'string') {
@@ -473,13 +479,16 @@ export class App {
       res.status(400).json({ error: 'Invalid keepAlive, must be a boolean' });
       return;
     }
-    if (typeof startDate !== 'number' || !Number.isFinite(startDate)) {
+    if (
+      typeof startDate !== 'number' ||
+      !Number.isFinite(new Date(startDate).getTime())
+    ) {
       res
         .status(400)
         .json({ error: 'Invalid startDate, must be a number of epoch milliseconds' });
       return;
     }
-    if (typeof endDate !== 'number' || !Number.isFinite(endDate)) {
+    if (typeof endDate !== 'number' || !Number.isFinite(new Date(endDate).getTime())) {
       res
         .status(400)
         .json({ error: 'Invalid endDate, must be a number of epoch milliseconds' });

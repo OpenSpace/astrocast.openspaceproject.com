@@ -291,7 +291,9 @@ export async function verifyHostPassword(
   }
 
   const storedSecret: string = snapshot.val();
-  const isMatch = timingSafeEqual(Buffer.from(password), Buffer.from(storedSecret));
+  const isMatch =
+    Buffer.byteLength(password) === Buffer.byteLength(storedSecret) &&
+    timingSafeEqual(Buffer.from(password), Buffer.from(storedSecret));
   return isMatch;
 }
 
@@ -334,6 +336,7 @@ export async function postSessionHistoryData(session: SessionData): Promise<void
     LDEBUG(`Session '${session.id}': history data posted to database`, history);
   } catch (error) {
     LERROR(`Session '${session.id}': failed to post history data`, error);
+    throw error;
   }
 }
 
