@@ -16,8 +16,8 @@
     "lint-fix": "prettier --write . && eslint . --fix && markdownlint-cli2 --fix \"**/*.md\" \"#**/node_modules/**\"",
     "preview": "concurrently -n backend,frontend \"npm run preview -w backend\" \"npm run preview -w frontend\"",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "check-packages": "npx npm-check-updates --workspaces",
-    "update-packages": "npx npm-check-updates --workspaces --interactive"
+    "check-npm-packages": "npx npm-check-updates --workspaces",
+    "update-npm-packages": "npx npm-check-updates --workspaces --interactive"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -35,8 +35,8 @@ This repository is a monorepo containing the frontend, the backend, and the code
 | `npm run lint` | Check formatting (Prettier) and linting (ESLint) in all packages |
 | `npm run lint-fix` | Auto-fix formatting and lint issues in all packages |
 | `npm run typecheck` | Check TypeScript types correctness |
-| `npm run check-packages` | Check all npm packages in the workspace gets a list of available upgrades to do |
-| `npm run update-packages` | Updates all npm packages in the workspace interactivly. Select which packages to upgrade with space, those that are (*) will be updated |
+| `npm run check-npm-packages` | Check all npm packages in the workspace gets a list of available upgrades to do |
+| `npm run update-npm-packages` | Updates all npm packages in the workspace interactivly. Select which packages to upgrade with space, those that are (*) will be updated |
 
 
 Individual packages can also be run directly, e.g. `npm run dev -w backend`.
