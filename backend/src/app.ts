@@ -715,7 +715,8 @@ export class App {
       for (const session of sessions) {
         // If the server has been running for more than 30 inactive minutes we kill it,
         // unless the owner asked to keep the session alive
-        const inactiveUptime = now - session.inactiveTimestamp;
+        const inactiveUptime =
+          now - Math.max(session.inactiveTimestamp, session.startDate || 0);
         if (
           !session.active &&
           !session.keepAlive &&

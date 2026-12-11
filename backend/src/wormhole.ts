@@ -406,6 +406,9 @@ export class Wormhole {
       nameLength === 0
         ? 'Anonymous'
         : data.subarray(offset, offset + nameLength).toString('utf-8');
+    if (!isAscii(peer.name)) {
+      return { authenticated: false, message: 'Invalid peer name (must be ASCII)' };
+    }
 
     // Get the session that this peer is trying to connect to
     const session = this._sessions[sessionName];
