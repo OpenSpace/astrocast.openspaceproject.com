@@ -8,9 +8,7 @@
   "scripts": {
     "build": "tsc",
     "preview": "node dist/index.js",
-    "dev": "tsx watch src/index.ts",
-    "lint": "npx prettier . --check --ignore-path ../.prettierignore && eslint .",
-    "lint-fix": "npx prettier . --write --ignore-path ../.prettierignore && eslint . --fix"
+    "dev": "tsx watch src/index.ts"
   },
   "dependencies": {
     "@astrocast/commons": "*",
@@ -21,19 +19,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@openspace/shared-configs": "github:OpenSpace/shared-configs#v1.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "typescript-eslint": "^8.74.0"
-  },
-  "prettier": "@openspace/shared-configs/prettier"
+    "tsx": "^4.23.15"
+  }
 }

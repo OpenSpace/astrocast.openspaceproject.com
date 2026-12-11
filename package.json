@@ -2,25 +2,37 @@
   "name": "astrocast",
   "private": true,
   "license": "MIT",
+  "type": "module",
   "workspaces": [
     "commons",
     "backend",
     "frontend"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-    "build": "npm run build -w commons && npm run build -w backend && npm run build -w frontend",
-    "lint": "npm run lint -w commons && npm run lint -w backend && npm run lint -w frontend",
-    "lint-fix": "npm run lint-fix -w commons && npm run lint-fix -w backend && npm run lint-fix -w frontend",
-    "preview": "concurrently \"npm run preview -w backend\" \"npm run preview -w frontend\"",
-    "postinstall": "npm run build -w commons"
+    "predev": "npm run build -w commons",
+    "dev": "concurrently -n commons,backend,frontend \"npm run dev -w commons\" \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint . && prettier --check . && markdownlint-cli2 \"**/*.md\" \"#**/node_modules/**\"",
+    "lint-fix": "prettier --write . && eslint . --fix",
+    "preview": "concurrently -n backend,frontend \"npm run preview -w backend\" \"npm run preview -w frontend\""
   },
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@openspace/shared-configs": "github:OpenSpace/shared-configs#v1.0.0",
-    "concurrently": "^10.0.7"
+    "@types/node": "^26.6.11",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "globals": "^17.14.0",
+    "markdownlint-cli2": "^0.24.2",
+    "prettier": "^3.10.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.74.0"
   },
   "prettier": "@openspace/shared-configs/prettier"
 }

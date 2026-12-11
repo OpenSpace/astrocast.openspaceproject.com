@@ -24,8 +24,6 @@ For the frontend, see the [Astrocast frontend](../frontend/README.md).
 | `npm run dev` | Start the server with hot reload (development) |
 | `npm run build` | Compile TypeScript to `dist/` |
 | `npm run preview` | Run the compiled output from `dist/` |
-| `npm run lint` | Check formatting (Prettier) and linting (ESLint) |
-| `npm run lint-fix` | Auto-fix formatting and lint issues |
 
 ### Environment Variables
 

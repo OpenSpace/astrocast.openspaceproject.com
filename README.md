@@ -23,7 +23,6 @@ This repository is a monorepo containing the frontend, the backend, and the code
    ```sh
    npm install
    ```
-   This also builds the `commons` package (via `postinstall`), which both the frontend and the backend depend on.
 1. Copy `.env-sample` to `.env` in `backend/` and `frontend/` and fill in the values (see [backend environment variables](backend/README.md#environment-variables) and [frontend environment variables](frontend/README.md#environment-variables))
 
 ### Running

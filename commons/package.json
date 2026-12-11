@@ -3,24 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "description": "Types and utilities shared between the Astrocast frontend and backend",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "type": "commonjs",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "build": "tsc",
-    "lint": "npx prettier . --check --ignore-path ../.prettierignore && eslint .",
-    "lint-fix": "npx prettier . --write --ignore-path ../.prettierignore && eslint . --fix"
+    "build": "tsdown",
+    "dev": "tsdown --watch"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@openspace/shared-configs": "github:OpenSpace/shared-configs#v1.0.0",
-    "eslint": "^10.8.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.11.0",
-    "prettier": "^3.9.6",
-    "typescript": "~6.0.2",
-    "typescript-eslint": "^8.67.0"
-  },
-  "prettier": "@openspace/shared-configs/prettier"
+    "tsdown": "^0.23.7"
+  }
 }
