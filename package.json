@@ -1,58 +1,38 @@
 {
-  "name": "astrocast.openspaceproject.com",
+  "name": "astrocast",
   "private": true,
-  "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
+  "workspaces": [
+    "commons",
+    "backend",
+    "frontend"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint . && prettier --check .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "preview": "vite preview"
+    "predev": "npm run build -w commons",
+    "dev": "concurrently -n commons,backend,frontend \"npm run dev -w commons\" \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint . && prettier --check . && markdownlint-cli2 \"**/*.md\" \"#**/node_modules/**\"",
+    "lint-fix": "prettier --write . && eslint . --fix",
+    "preview": "concurrently -n backend,frontend \"npm run preview -w backend\" \"npm run preview -w frontend\""
   },
-  "dependencies": {
-    "@mantine/charts": "^9.5.1",
-    "@mantine/core": "^9.5.1",
-    "@mantine/dates": "^9.5.1",
-    "@mantine/form": "^9.5.1",
-    "@mantine/hooks": "^9.5.1",
-    "@mantine/modals": "^9.5.1",
-    "@mantine/notifications": "^9.5.1",
-    "@reduxjs/toolkit": "^2.12.0",
-    "dayjs": "^1.11.23",
-    "firebase": "^12.17.1",
-    "openspace-api-js": "^1.0.3-dev.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-icons": "^5.7.0",
-    "react-redux": "^9.3.0",
-    "react-router": "^7.18.2",
-    "recharts": "^3.10.1",
-    "zod": "^4.4.3"
+  "engines": {
+    "node": ">=24"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
     "@eslint/js": "^10.0.1",
     "@openspace/shared-configs": "github:OpenSpace/shared-configs#v1.0.0",
-    "@rolldown/plugin-babel": "^0.2.3",
-    "@types/babel__core": "^7.20.5",
-    "@types/node": "^24.13.3",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.0.1",
-    "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^10.8.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.4",
+    "@types/node": "^26.6.11",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.11.0",
+    "globals": "^17.14.0",
     "markdownlint-cli2": "^0.24.2",
-    "prettier": "^3.9.6",
-    "typescript": "~6.0.2",
-    "typescript-eslint": "^8.67.0",
-    "vite": "^8.2.1"
+    "prettier": "^3.10.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.74.0"
   },
   "prettier": "@openspace/shared-configs/prettier"
 }
