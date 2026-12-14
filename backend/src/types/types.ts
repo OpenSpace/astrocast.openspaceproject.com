@@ -1,0 +1,80 @@
+import type { Socket } from 'net';
+
+export type SessionCreateOptions = {
+  description?: string;
+  version?: string;
+  keepAlive?: boolean;
+  startDate?: number;
+  endDate?: number;
+};
+
+/**
+ * The OpenSpace <-> Wormhole TCP wire protocol implemented by the backend, see README for
+ * additional details.
+ */
+export const CurrentProtocolVersion = 7;
+
+export enum MessageType {
+  Authentication = 0,
+  Data,
+  ConnectionStatus,
+  HostshipRequest,
+  HostshipResignation,
+  NConnections
+}
+
+export enum DataType {
+  Camera = 0,
+  Time,
+  Script
+}
+
+// The connection status of a peer as communicated over the Wormhole protocol.
+export enum ConnectionStatus {
+  Disconnected = 0,
+  Connecting,
+  ClientWithoutHost,
+  ClientWithHost,
+  Host
+}
+
+export type Peer = {
+  /**
+   * A unique ID for this peer.
+   */
+  id: number;
+
+  /**
+   * The user-provided name for this peer, or "Anonymous" if no name was specified. The
+   * name can have a maximum length of 255 characters and can only consist of ASCII
+   * characters.
+   */
+  name: string;
+
+  /**
+   * The socket on which to contact the Peer and send messages to.
+   */
+  socket: Socket;
+
+  /**
+   * The connection status of this peer.
+   */
+  status: ConnectionStatus;
+
+  /**
+   * The name of the session this peer is connected to.
+   */
+  sessionName: string;
+
+  /**
+   * Accumulates bytes received on the socket that have not yet formed a complete message.
+   * TCP Gives no guarantee that a single 'data' event aligns with a single
+   * application-level message. As such, we must parse the messages.
+   */
+  buffer: Buffer;
+};
+
+export type RecordedFileEntry = {
+  elapsedMs: number;
+  data: Buffer;
+};

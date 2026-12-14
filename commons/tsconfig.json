@@ -1,0 +1,9 @@
+{
+  "extends": "@openspace/shared-configs/tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "rootDir": "src"
+  },
+  "include": ["src"]
+}
