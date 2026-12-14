@@ -362,7 +362,7 @@ export class Wormhole {
    * @param data The payload of the authentication message
    * @param peer The Peer from which this message arrived
    * @return An object containing the authentication status (true if authentication
-   *         succeedes, false otherwise) and an optional message
+   *         succeeds, false otherwise) and an optional message
    */
   private handleAuthentication(
     data: Buffer,
